@@ -11,6 +11,8 @@ Versioning follows [semver](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-10-16
+
 ### Added
 - Citation tags `joser16-site`, `legacy-2015-12-22-query`,
   `legacy-2020-05-08-bib` and `legacy-2020-05-08-site` pushed to `corlab`
@@ -62,6 +64,11 @@ Versioning follows [semver](https://semver.org/).
   `ai/dslzoo-refresh`. Not for `corlab` before the cutover (DECISIONS.md).
 - SIMPAR 2014 verified to print only the former address
   `http://cor-lab.org/robotics-dsl-zoo` (dead); plan statements corrected.
+- Docs cleanup (DECISIONS.md, 2026-10-16): `CLAUDE.md` corrected (citation
+  addresses, `query` is the JOSER 2016 search, SIMPAR 2014 a hand-maintained
+  list; branch and generator sections match the current state) and densified;
+  plan status lines and progress log condensed, generator stack corrected to
+  venv and pip; README sentence on how the site is published.
 
 ### Removed
 - `.github/citation-note.py`: the generator renders the note and the versions

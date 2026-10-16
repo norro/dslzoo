@@ -21,7 +21,7 @@ The redirect targets are the maintainers' to change; they are a proposal.
 ## Where the originals are
 
 All six pages and the image are in the tags `legacy-2020-05-08-site` (`1bc823f`, tip of
-`gh-pages`) and `joser16-site` (`fd34a51`), on both remotes:
+`gh-pages`) and `joser16-site` (`fd34a51`), on `origin` and `corlab`:
 
 ```
 git show legacy-2020-05-08-site:coordination-subdomain.html

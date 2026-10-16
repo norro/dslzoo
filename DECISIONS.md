@@ -1,5 +1,11 @@
 # Decisions
 
+## 2026-10-16 - CLAUDE.md corrected: citation addresses and the scope of `query`
+
+`CLAUDE.md` said both publications cite `corlab.github.io/dslzoo` and that `query` documents the methodology of "the original survey data". Corrected, confirmed by the maintainer: JOSER 2016 cites the root URL and the `query` branch (the Google Scholar candidate search); SIMPAR 2014 prints only the dead former address `cor-lab.org/robotics-dsl-zoo` and used a hand-maintained list, not a script. The same pass brought the branch descriptions (`main`, `gh-pages`) and the generator section of `CLAUDE.md` in line with the state of 2026-10-04 (generator written in this repository, `gh-pages` frozen as fallback) and densified the file. The other statements of the plan's section 2 table stay open. The backlog since 0.8.2 (generator, citation note, rulesets, tags) was released as 0.9.0 (MINOR: new generator), tagged `v0.9.0` on the fork only, on the same terms as `v0.8.2` (entry of 2026-10-02): the tag names a branch commit and never goes to `corlab` unless that commit is on a `corlab` branch.
+
+**Why:** the statements contradicted the verified findings of the plan (section 1) and the versions page; `CLAUDE.md` is what later sessions read first.
+
 ## 2026-10-04 - corlab is addressed by its explicit URL, not as a configured remote (for now)
 
 Pushes to `corlab` go by the explicit URL `https://github.com/corlab/dslzoo.git` with an explicit refspec (`git push <url> <sha>:refs/heads/master`, or one refspec per tag); read-only comparison goes by the same URL (`git ls-remote`, `git fetch <url> <refspec>`). No `corlab` remote is added to the clone until the maintainer decides otherwise. This is how every push to `corlab` so far was made (the four tags on 2026-10-03, the `master` fast-forward on 2026-10-04); the clone of 2026-09-29 was made from `origin` and never had a `corlab` remote (reflog and all recorded `git remote -v` outputs agree). `CLAUDE.md` described `corlab` as a remote ("fetch/compare freely") and was corrected; a `git fetch corlab` attempt on 2026-10-04 failed for that reason.

@@ -11,6 +11,23 @@ Versioning follows [semver](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-10-24
+
+### Fixed
+- README distinguishes the generated fork preview from corlab's legacy site
+  with its citation note; both deploy through GitHub Actions.
+- Plan reflects the current deployment and active citation rulesets; corlab's
+  default workflow token still has write permissions. Live sites and GitHub
+  configuration checked during cleanup.
+- Rollback instructions in the plan and workflow comment include the manual
+  legacy Pages build required after switching the source to `gh-pages`.
+
+### Changed
+- Plan revision history and legacy-page origins consolidated in DECISIONS.md;
+  current-state documentation condensed without changing project rules.
+- Removed-page guide identifies the redirect map as the implemented
+  configuration rather than a proposal.
+
 ## [0.9.0] - 2026-10-16
 
 ### Added

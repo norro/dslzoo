@@ -16,7 +16,7 @@ involves, so the step can be taken later without redoing the investigation.
 | `coordination-subdomain.html` | heading and a flat table of six entries | same |
 | `domain-examples.html` | a narrative that derives subdomains from the RoboCup@Work Precision Placement Test, with the image `images/pptPlatform.jpg` | `subdomains.html` |
 
-The redirect targets are the maintainers' to change; they are a proposal.
+The redirect targets are configured in `generator/redirects.toml`.
 
 ## Where the originals are
 
@@ -31,10 +31,9 @@ git show legacy-2020-05-08-site:images/pptPlatform.jpg > pptPlatform.jpg
 
 ## What the pages rested on
 
-They are leftovers of 2014 and 2015, not output of the 2020 generator: `components`,
-`coordination` and `domain-examples` date from the first generated site (2014-12-10,
-`6ffcb65`), the other three from 2015-09-16 (`9b05fa3`), and none changed after
-2015-09-17 (`5c78537`). Consequences, checked against `legacy-2020-05-08-bib`:
+These pages use an older classification that cannot be reproduced from the current
+bibliography. Their origins are recorded in [DECISIONS.md](../DECISIONS.md)
+(2026-10-24). Consequences, checked against `legacy-2020-05-08-bib`:
 
 - The five subdomain pages belong to the 2015 classification (a different set of subdomains
   than the nine of the 2020 overview). Four tables are empty. The `coordination` table lists

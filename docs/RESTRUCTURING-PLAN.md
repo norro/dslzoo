@@ -1,6 +1,6 @@
 # Restructuring plan - Robotics DSL Zoo
 
-Status: DRAFT rev 4. Current deployment and GitHub settings checked 2026-10-24. On corlab: steps 1 and 2 done; steps 3 and 7 live in their minimal form (citation note and Actions deploy of the legacy site); `docs/PROVENANCE.md` of step 3 still to write. On the fork only: step 4, the first generator version (step 5) deployed by `pages.yml`, and the build test and entry-count guard of step 6. Not started: steps 5a, 8, 9. Decision and revision history: [DECISIONS.md](../DECISIONS.md). This document lives only on the fork branch `ai/dslzoo-refresh` and is not meant to be landed on `main` or on corlab.
+Status: DRAFT rev 4. Current deployment and GitHub settings checked 2026-10-24. On corlab: steps 1 and 2 done; steps 3 and 7 live in their minimal form (citation note and Actions deploy of the legacy site). On the fork only: the provenance document and historical corrections complete step 3; step 4, the first generator version (step 5) deployed by `pages.yml`, and the build test and entry-count guard of step 6. Not started: steps 5a, 8, 9. Decision and revision history: [DECISIONS.md](../DECISIONS.md). This document lives only on the fork branch `ai/dslzoo-refresh` and is not meant to be landed on `main` or on corlab.
 
 Audience: maintainers and co-authors of the Robotics DSL Zoo, and future contributors.
 
@@ -30,7 +30,7 @@ Page names, `#key` anchors and the 41 pages of the legacy site are not fixed (JO
 
 History is never rewritten. The SIMPAR 2014 survey process was manual (no script); `query` is the JOSER 2016 candidate search. The SIMPAR 2014 chapter prints only the former address http://cor-lab.org/robotics-dsl-zoo (footnotes 6 and 8). That address no longer serves the Zoo, so SIMPAR has no working fixed citation URL. Verification details: DECISIONS.md, 2026-10-03.
 
-## 2. Current state and remaining documentation corrections
+## 2. Current state
 
 - Both sites are served by GitHub Actions and answer HTTP 200 with the citation note. Corlab serves the legacy site plus the note; the fork serves the new Python generator's output. Corlab `master` and origin `main` are at `b584809`; `gh-pages` stays at `1bc823f`.
 - The bibliography has 144 entries. The fork has the four syntax fixes and vocabulary typo corrections; corlab still has the original bibliography. Manual classification gaps remain (section 6).
@@ -38,14 +38,9 @@ History is never rewritten. The SIMPAR 2014 survey process was manual (no script
 - Corlab's two citation rulesets are active. The maintainer has admin access. Its default workflow token is still read-write; the deploy workflow declares read-only contents permissions and grants Pages write permissions only to the deploy job. Changing the default remains open in step 7.
 - Preserved states and independent archives are listed in [STABLE-REFERENCES.md](STABLE-REFERENCES.md). The original investigation and plan revisions are recorded in DECISIONS.md and the changelog.
 
-Remaining historical statements that need correcting after the maintainer confirms (DECISIONS.md records the corrections already made to CLAUDE.md):
-
-| Statement | Correction |
-|---|---|
-| The generator is lost | It is in no public repository; recovery is handled in a private repository and the original is only a template for the new one |
-| CHANGELOG 0.5.0: PR 17 was the first change after about 2.5 years | PR 9 landed on 2018-11-06 |
-| CHANGELOG 0.6.0: six pull requests merged on 2019-09-15 | Seven merges plus one manual application (PR 12) |
-| CHANGELOG: fields "subdomain, phase, tool" | The fields are zoo-subdomains, zoo-phases, zoo-tool plus four more |
+Survey data, URL history, custom fields and the publishing transition are
+documented in [PROVENANCE.md](PROVENANCE.md). Historical changelog corrections
+and their evidence are recorded in [DECISIONS.md](../DECISIONS.md).
 
 ## 3. Approach
 
@@ -63,7 +58,7 @@ Remaining historical statements that need correcting after the maintainer confir
 |---|---|---|---|
 | 1 | Backup and pins: a git bundle of all corlab refs including pull-request heads (the head of PR 12 exists only on GitHub), kept in one place outside the repository (the maintainer decided against a second copy); annotated tags on the fork for the key states: `legacy-2020-05-08-site` (1bc823f, last hand-generated site), `legacy-2020-05-08-bib` (3eba7a7, last bibliography state), `legacy-2015-12-22-query` (10d0659, tip of `query`), `joser16-site` (fd34a51, site state matching `joser16`); later the same tags on corlab. `joser16` is never moved. **Status: done 2026-10-03**, bundle restore-tested, tags identical on both remotes (DECISIONS.md). | Claude and maintainer, fork first, then corlab with go-ahead | 1 h |
 | 2 | Optional guard on corlab: one repository ruleset that blocks deletion and force-push for `query`, `gh-pages`, `joser16*` and `legacy-*`, with no bypass list; any admin can switch it off. Try it on a throwaway repository first. **Status: done on corlab 2026-10-03**; throwaway trial skipped (no rulesets on private repositories without GitHub Pro). | Maintainer-approved, corlab | 0.5 h |
-| 3 | Stability notice and documentation: README section "Stable references" (what is cited, that it stays stable, why: tags, rulesets, public archives); the text of the note shown on every page and of the versions page, handed to the generator (step 5); a short `docs/PROVENANCE.md` (URL generations, `query` = JOSER search, SIMPAR manual, tags, what is and is not preserved) and the corrections of section 2. **Status 2026-10-04:** note, versions page (`docs/STABLE-REFERENCES.md`) and README section live on corlab; `docs/PROVENANCE.md` and the remaining corrections of section 2 follow after the maintainer's confirmation. | Claude drafts, maintainer confirms governance files | 1 h |
+| 3 | Stability notice and documentation: README section "Stable references" (what is cited, that it stays stable, why: tags, rulesets, public archives); the text of the note shown on every page and of the versions page, handed to the generator (step 5); a short `docs/PROVENANCE.md` (URL generations, `query` = JOSER search, SIMPAR manual, tags, what is and is not preserved) and historical changelog corrections. **Status 2026-10-24:** note, versions page (`docs/STABLE-REFERENCES.md`) and README section live on corlab; provenance and historical corrections completed on the fork, not yet released to corlab. | Claude drafts, maintainer confirms governance files | 1 h |
 | 4 | Bibliography hygiene as its own small commit: the four syntax fixes, `.gitattributes` for line endings, check that two parsers agree on all entries. **Status 2026-10-02:** done on the fork, not yet on corlab (open points before the cherry-pick: section 5, item 7). The vocabulary typos and the 25 entries without a phase are not part of this step; they belong to the lint in step 6. | Claude, fork | 1 h |
 | 5 | New generator in Python (venv and pip with `generator/requirements.txt`, pybtex plus a guard that the entry count equals the parsed count, Jinja2). Lean and free: new or different pages and structure are fine, only the root must answer with the Zoo; page names and anchors of the legacy site are not fixed and the six 2015 leftover pages need not be carried over. The structure comes from the controlled vocabulary and the peculiarities of the old site are not requirements (DECISIONS.md). The old generator is read only for approach and goals. Written directly in this repository (plan A, 2026-10-03). Every page carries a note with the fixed citation addresses that links a versions page. **Status 2026-10-04:** first version in `generator/`, deployed to the fork by `pages.yml`; not on corlab, its release is the cutover of step 7 (DECISIONS.md). | Claude with maintainer review | 3 to 5 h |
 | 5a | Deferred, not required. It touches the bibliography, whose history and classification are fixed by section 1: one file per entry would split the history of `dslzoo.bib`. Revisit only after the generator runs. Preferred form then: one file per entry in `bib/` (file name = key), with `dslzoo.bib` kept at the repository root as a generated aggregate, checked for sync in CI. | Maintainer decides if and when, Claude implements | 2 to 3 h, if ever |

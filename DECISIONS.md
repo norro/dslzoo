@@ -1,5 +1,34 @@
 # Decisions
 
+## 2026-10-24 - Provenance documented and historical changelog claims corrected
+
+At the maintainer's request, Codex added `docs/PROVENANCE.md` from public git
+history and the citation findings already recorded here, linked it from the
+README and marked the fork's remaining step 3 documentation complete. It
+distinguishes survey selection and manual classification from website
+generation, records the URL generations and preserved states, and states the
+limits of the SIMPAR record and original build reproducibility.
+
+The historical changelog now describes the original generator as absent from
+the public repository rather than lost entirely. First-parent history shows
+PR #9 landed on 2018-11-06 (`aee72e4`), before CoBlox, and seven PRs (#16,
+#15, #14, #13, #8, #10 and #11) merged on 2019-09-15, followed by the manual
+application of PR #12 (`f541d21`). Field history is more specific than the
+plan's former correction table: `22fa8ab` (2015-01-14) introduced
+`zoo-subdomains`, `zoo-tool`, `zoo-website` and `zoo-download`; `4559820`
+(2016-03-10) added `zoo-ap-subdomains`, `zoo-phases` and `zoo-formalism`.
+The completed correction table was removed from the plan; these findings
+remain here. Released as v0.9.2 (PATCH: documentation and historical content
+corrections), with README and changelog versions aligned and the version tag
+on the working branch, following the existing fork release convention. This
+change is local to the fork; no corlab refs or site content changed.
+
+**Why:** the remaining documentation mixed survey methodology with publishing
+tools and overstated what was known about the original generator; the
+reconstructed changelog also omitted a merge and used inaccurate field names
+and dates. The public history supports the corrections without changing
+bibliography data or preservation commitments.
+
 ## 2026-10-24 - Documentation cleanup: current deployment separated from investigation history
 
 The cleanup moved the plan's revision narrative and the removed-page origin dates into this log, removed duplicated progress narration, and corrected the current deployment and rollback descriptions. Live checks confirmed both sites answer HTTP 200 with the citation note, both use Actions, the fork serves the generator output, corlab still serves the legacy site, its citation rulesets remain active and its default workflow token remains read-write.

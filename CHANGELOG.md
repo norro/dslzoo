@@ -11,6 +11,18 @@ Versioning follows [semver](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-10-24
+
+### Added
+- `docs/PROVENANCE.md`: survey data and URL history, the JOSER candidate
+  search, preserved states and the replacement of the publishing tools.
+
+### Fixed
+- Historical entries distinguish the original generator's absence from the
+  public repository, PR #9's 2018 merge, seven PR merges plus the manual
+  application of PR #12 in September 2019, and the actual custom-field names
+  and introduction dates. Verified against git history on 2026-10-24.
+
 ## [0.9.1] - 2026-10-24
 
 ### Fixed
@@ -149,9 +161,9 @@ Versioning follows [semver](https://semver.org/).
 - Added this changelog, `DECISIONS.md`, and a versioned README header.
 
 ### Known issues
-- The site generator (bib -> HTML) is missing entirely - not present in any
-  branch, fork, or corlab-org repository. The HTML in `gh-pages` can no
-  longer be regenerated from `dslzoo.bib` until a replacement is built.
+- The original site generator (bib -> HTML) was not committed to the public
+  repository. At this point, the repository held the bibliography and the
+  generated HTML in `gh-pages`, but no tooling to regenerate the site.
 
 ## [0.8.0] - 2020-05-08
 
@@ -177,7 +189,7 @@ Versioning follows [semver](https://semver.org/).
 ## [0.6.0] - 2019-09-15
 
 ### Added
-- Six community pull requests merged in one backlog-clearing pass, most of
+- Seven community pull requests merged in one backlog-clearing pass, most of
   which had been open since late 2018:
   - HRI-testing entry (emassey2)
   - Model-driven code-generator-composition entry (Zahid)
@@ -185,6 +197,9 @@ Versioning follows [semver](https://semver.org/).
   - Saglietti & Meitner entry, plus website/tool field cleanup (Minh Nguyen)
   - A journal entry (kerikon)
   - Gritzner & Greenyer 2018 entry, plus a syntax fix (Debaraj Barua)
+  - Civilian multi-robot mission entry (PR #14)
+- PR #12 applied manually in `f541d21` (the commit message records that the
+  PR was broken).
 
 ### Changed
 - Naming-convention cleanup across bib keys (xwavex).
@@ -192,14 +207,16 @@ Versioning follows [semver](https://semver.org/).
 ## [0.5.0] - 2019-03-21
 
 ### Added
-- CoBlox entry (davidcshepherd, PR #17) - first change to land after roughly
-  two and a half years of inactivity.
+- CoBlox entry (davidcshepherd, PR #17). PR #9 had already added the language
+  and code generator composition entry on 2018-11-06 (`aee72e4`).
 
 ## [0.4.0] - 2016-04-14
 
 ### Changed
 - Bibliography refreshed against the JOSER "Survey on Domain-Specific
   Languages in Robotics" query results.
+- Custom fields `zoo-ap-subdomains`, `zoo-phases` and `zoo-formalism`
+  introduced in that refresh (`4559820`, 2016-03-10).
 - ICRA 2015 entry added.
 - Title formatting cleanup (subscript/superscript issues).
 
@@ -226,7 +243,8 @@ Versioning follows [semver](https://semver.org/).
 ## [0.2.1] - 2015-01-14
 
 ### Added
-- Custom zoo-specific BibTeX fields (subdomain, phase, tool).
+- Custom zoo-specific BibTeX fields `zoo-subdomains`, `zoo-tool`,
+  `zoo-website` and `zoo-download` (`22fa8ab`, 2015-01-14).
 - First community entry (Lotz et al. 2014).
 
 ### Changed

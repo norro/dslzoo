@@ -1,4 +1,4 @@
-Robotics DSL Zoo - v0.9.1
+Robotics DSL Zoo - v0.9.2
 =========================
 
 This repository hosts the bibliography and site generator of the Robotics DSL
@@ -9,6 +9,7 @@ Actions; `gh-pages` keeps the legacy site as a fallback.
 
 See [CHANGELOG.md](CHANGELOG.md) for release history and
 [DECISIONS.md](DECISIONS.md) for the reasoning behind recent project changes.
+Survey data and publishing history: [Provenance](docs/PROVENANCE.md).
 The draft restructuring plan is in [docs/RESTRUCTURING-PLAN.md](docs/RESTRUCTURING-PLAN.md).
 
 Stable references

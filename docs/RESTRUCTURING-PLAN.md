@@ -4,6 +4,11 @@ Status: DRAFT rev 4. Current deployment and GitHub settings checked 2026-10-24. 
 
 Audience: maintainers and co-authors of the Robotics DSL Zoo, and future contributors.
 
+Next: review the [literature-update spike](DSL-UPDATE-SPIKE.md). The generator
+cutover to corlab waits for the survey co-authors' agreement and then the
+maintainer's explicit go-ahead. The co-authors need a short explanation of
+what has changed, why, and the proposed next steps before that decision.
+
 Authors: Arne Nordmann, with Claude (AI assistant) as investigation and drafting aid.
 
 ## 1. Goal and scope
@@ -76,7 +81,7 @@ Not part of the plan unless wanted later: byte-identical reproduction, fixed pag
 ## 5. Decisions needed
 
 1. Decided, done 2026-10-03: tags and rulesets on corlab (steps 1 and 2).
-2. Decided, trialled on the fork: Pages via Actions with `gh-pages` kept as fallback (step 7).
+2. Decided, trialled on the fork: Pages via Actions with `gh-pages` kept as fallback (step 7). The new-generator cutover to corlab remains pending the survey co-authors' agreement and the maintainer's explicit go-ahead.
 3. Decided (rev 4, supersedes the plan A point that all 41 page names stay): only the references that publications cite stay fixed; page names and anchors are free. Open: does `contribute.html` keep its name?
 4. Later, not now: license and citation file (CITATION.cff), which need the co-authors.
 5. Deferred (rev 4): the bibliography split (step 5a).

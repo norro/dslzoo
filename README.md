@@ -1,4 +1,4 @@
-Robotics DSL Zoo - v0.9.2
+Robotics DSL Zoo - v0.9.3
 =========================
 
 This repository hosts the bibliography and site generator of the Robotics DSL
@@ -11,6 +11,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release history and
 [DECISIONS.md](DECISIONS.md) for the reasoning behind recent project changes.
 Survey data and publishing history: [Provenance](docs/PROVENANCE.md).
 The draft restructuring plan is in [docs/RESTRUCTURING-PLAN.md](docs/RESTRUCTURING-PLAN.md).
+Exploratory additions and the JOSER cutoff: [Literature-update spike](docs/DSL-UPDATE-SPIKE.md).
 
 Stable references
 -----------------

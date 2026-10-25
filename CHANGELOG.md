@@ -11,6 +11,19 @@ Versioning follows [semver](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-10-25
+
+### Added
+- Literature-update spike: evidence for the survey and legacy-site temporal
+  boundaries, eight missing DSL candidates and proposed Zoo classifications.
+- Accepted working JOSER cutoff of 2016-03-10, based on the last import of
+  entries retained in `joser16`; RoboChart's February 2016 manual places it
+  before this cutoff. The precise literature-search end date remains unknown.
+
+### Changed
+- Generator cutover to corlab waits for survey co-author agreement before
+  the maintainer's explicit go-ahead.
+
 ## [0.9.2] - 2026-10-24
 
 ### Added

@@ -1,5 +1,36 @@
 # Decisions
 
+## 2026-10-25 - Use 2016-03-10 as the working JOSER cutoff
+
+The maintainer confirmed 2016-03-10 as the working cutoff for JOSER
+comparisons. Commit `4559820` is the last import adding entries retained in
+`joser16`; the 2016-04-14 cleanup removes duplicates and corrects metadata
+before the tag is created. This is a data-inclusion boundary, not a proven
+search end date or a completeness claim.
+
+**Why:** the import date is evidenced in git; a precise literature-search
+end date was not identified. Among the spike's eight candidates, RoboChart
+has a reference manual dated February 2016 and therefore predates the
+working cutoff.
+
+## 2026-10-25 - Generator cutover waits for co-author agreement; literature spike first
+
+The maintainer explicitly deferred the new-generator cutover to corlab until
+the survey co-authors agree. Before seeking agreement, prepare a concise
+explanation of what has changed, the reasons, and the proposed next steps.
+Their agreement is a prerequisite; the maintainer's explicit go-ahead is
+still required for the cutover.
+
+At the maintainer's request, Codex researched the Zoo's temporal boundary and
+eight missing language contributions in `docs/DSL-UPDATE-SPIKE.md`. This is an
+exploratory report with proposed classifications, not a bibliography update
+or an adopted literature-search protocol. No bibliography, generator,
+historical refs or deployments were changed.
+
+**Why:** the co-authors should agree before the public artifact changes;
+the spike supplies concrete examples of a possible content refresh before
+that discussion.
+
 ## 2026-10-24 - Provenance documented and historical changelog claims corrected
 
 At the maintainer's request, Codex added `docs/PROVENANCE.md` from public git

@@ -11,6 +11,18 @@ Versioning follows [semver](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Criterion-level assessment of the eight spike publications: seven fail both
+  original venue-based inclusion routes; RoboSC is the sole eligible main
+  publication in the current assessment, pending independent second review.
+- Draft update protocol comparing broader search sources and venue-independent
+  eligibility, with separate main and provisional collections. No revised
+  protocol is adopted and no bibliography entries are imported.
+
+### Changed
+- Project instructions moved from `CLAUDE.md` to canonical `AGENTS.md`.
+- README and roadmap link the protocol proposal as a draft for review.
+
 ## [0.9.3] - 2026-10-25
 
 ### Added

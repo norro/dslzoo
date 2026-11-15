@@ -4,8 +4,9 @@ Status: DRAFT rev 4. Current deployment and GitHub settings checked 2026-10-24. 
 
 Audience: maintainers and co-authors of the Robotics DSL Zoo, and future contributors.
 
-Next: review the [literature-update spike](DSL-UPDATE-SPIKE.md). The generator
-cutover to corlab waits for the survey co-authors' agreement and then the
+Next: review the [literature-update spike](DSL-UPDATE-SPIKE.md) and its
+[protocol proposal](DSL-UPDATE-PROTOCOL-PROPOSAL.md), which remains unadopted.
+The generator cutover to corlab waits for the survey co-authors' agreement and then the
 maintainer's explicit go-ahead. The co-authors need a short explanation of
 what has changed, why, and the proposed next steps before that decision.
 
@@ -53,7 +54,7 @@ and their evidence are recorded in [DECISIONS.md](../DECISIONS.md).
 2. Keep the cited names, never rewrite history, keep a way back (the old `gh-pages` branch stays as it is).
 3. Try on the fork first (its Pages site is live and configured like corlab; a rehearsal, not a reference target, so no rigor needed there), then corlab.
 4. Every write to corlab needs the maintainer's explicit go-ahead; the assistant never edits git config and never posts messages for the maintainer.
-5. The new generator is written from scratch directly in this repository, from public sources only (`dslzoo.bib` and the HTML of branch `gh-pages`); nothing from the private generator repository described in CLAUDE.md is read or used.
+5. The new generator is written from scratch directly in this repository, from public sources only (`dslzoo.bib` and the HTML of branch `gh-pages`); nothing from the private generator repository described in AGENTS.md is read or used.
 6. Public documents carry no secrets, e-mail addresses, local paths or names of individuals attached to roles.
 7. Rigor sits at three transitions to corlab: the Pages cutover (before and after, the root answers 200 with the Zoo), every bibliography commit that goes to corlab (entry-count guard, classification unchanged unless the maintainer decided otherwise), and the protected refs (`query`, `gh-pages`, `joser16*`, `legacy-*`), which are not touched.
 

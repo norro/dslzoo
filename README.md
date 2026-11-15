@@ -12,6 +12,8 @@ See [CHANGELOG.md](CHANGELOG.md) for release history and
 Survey data and publishing history: [Provenance](docs/PROVENANCE.md).
 The draft restructuring plan is in [docs/RESTRUCTURING-PLAN.md](docs/RESTRUCTURING-PLAN.md).
 Exploratory additions and the JOSER cutoff: [Literature-update spike](docs/DSL-UPDATE-SPIKE.md).
+Proposed search sources and revised eligibility: [Update protocol proposal](docs/DSL-UPDATE-PROTOCOL-PROPOSAL.md)
+(draft, not adopted).
 
 Stable references
 -----------------

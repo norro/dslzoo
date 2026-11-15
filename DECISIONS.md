@@ -1,5 +1,30 @@
 # Decisions
 
+## 2026-11-15 - Use AGENTS.md for shared project instructions
+
+With the maintainer's explicit approval, move the project instructions from
+`CLAUDE.md` to `AGENTS.md` and update current documentation references. Retain
+the existing repository, publication and preservation boundaries. Historical
+references to `CLAUDE.md` in this log and released changelog entries stay intact.
+
+**Why:** Keep shared project instructions in the canonical entry point specified
+by the cross-project preferences, without separate copies for each assistant.
+
+## 2026-10-25 - Record original-protocol exclusions and draft an update proposal
+
+At the maintainer's request, Codex documented that seven of the spike's eight
+main publications fail both original inclusion routes; RoboSC at ICRA is the
+sole eligible main publication in the current assessment. The requested
+source and criteria proposal is in `docs/DSL-UPDATE-PROTOCOL-PROPOSAL.md`;
+it recommends structured searches plus supplementary discovery, venue-independent
+eligibility, and separately reported peer-reviewed and provisional collections.
+It remains a proposal, not an adopted protocol or an authorization to import
+entries. The eight-paper sample does not estimate recall for the literature.
+
+**Why:** content relevance alone does not satisfy JOSER's closed venue lists.
+The maintainer requested both a record of the 7/8 exclusion result and options
+for extending publication sources or revising the inclusion/exclusion criteria.
+
 ## 2026-10-25 - Use 2016-03-10 as the working JOSER cutoff
 
 The maintainer confirmed 2016-03-10 as the working cutoff for JOSER

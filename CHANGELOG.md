@@ -15,6 +15,11 @@ Versioning follows [semver](https://semver.org/).
 - Fork preview: the eight spike candidates in `candidates.bib` on their own
   marked "Candidates" page, with status under the original and the draft
   protocol. Not part of `dslzoo.bib`, the other pages or any count.
+- Fork preview, plan steps 9a and 9b: the bibliography as linked data
+  (`data/dslzoo.jsonld`, `data/dslzoo.ttl`; schema.org entries, SKOS concept
+  schemes for the classification), plain `data/entries.json` and
+  `data/dslzoo.md`, dataset JSON-LD embedded in the home page, `llms.txt`,
+  `sitemap.xml` and `robots.txt`. IRIs are provisional (fork base URL).
 - Criterion-level assessment of the eight spike publications: seven fail both
   original venue-based inclusion routes; RoboSC is the sole eligible main
   publication in the current assessment, pending independent second review.

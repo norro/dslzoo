@@ -1,4 +1,9 @@
 {% extends "base.html" %}
+{% block head %}
+<link rel="alternate" type="application/ld+json" href="./data/dslzoo.jsonld">
+<link rel="alternate" type="text/turtle" href="./data/dslzoo.ttl">
+<script type="application/ld+json">{{ jsonld|safe }}</script>
+{% endblock %}
 {% block main %}
 <section class="hero">
   <h1>Robotics DSL Zoo</h1>

@@ -1,5 +1,24 @@
 # Decisions
 
+## 2026-12-14 - Linked data and LLM-facing files on the fork, with provisional IRIs
+
+Plan steps 9a and 9b run on the fork ahead of the corlab cutover, at the
+maintainer's request. Every IRI derives from the site base URL plus the
+bibliography key or vocabulary slug and resolves to an existing page anchor or
+file (entry `all.html#key`, concept `<term page>#term`, scheme
+`<overview page>#scheme`). The base comes from the repository the workflow
+runs in, so the fork's IRIs are provisional; the IRI scheme for corlab
+(plan section 5, item 8) stays open, as does the license. Candidates are
+excluded from all data files. rdflib converts the JSON-LD to Turtle and checks
+it parses. Dataset JSON-LD is embedded only in the home page.
+
+**Why:** visible progress before contacting the co-authors; hash IRIs need no
+content negotiation, which Pages lacks. Deriving from keys and slugs means
+the corlab decision is about the host, not the pattern.
+**Alternatives considered:** w3id.org or another permanent host (a new
+stability duty, needs the co-authors); per-entry JSON-LD in every page
+(larger pages, little crawler benefit).
+
 ## 2026-12-14 - Show the spike candidates on the fork preview, on their own page
 
 The eight spike candidates go into a separate `candidates.bib` and appear only

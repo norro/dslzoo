@@ -5,7 +5,9 @@ This repository hosts the bibliography and site generator of the Robotics DSL
 Zoo. The [live zoo](https://corlab.github.io/dslzoo/) currently serves the frozen
 legacy site with a citation note. The [fork preview](https://norro.github.io/dslzoo/)
 uses `generator/` to build the site from `dslzoo.bib`, plus a separate page for the
-spike's candidate DSLs in `candidates.bib` (proposals, not Zoo entries). Both deploy through GitHub
+spike's candidate DSLs in `candidates.bib` (proposals, not Zoo entries), and the
+bibliography as linked data (JSON-LD, Turtle with SKOS vocabulary), JSON, Markdown and
+`llms.txt`, linked from the preview's [llms.txt](https://norro.github.io/dslzoo/llms.txt). Both deploy through GitHub
 Actions; `gh-pages` keeps the legacy site as a fallback.
 
 See [CHANGELOG.md](CHANGELOG.md) for release history and

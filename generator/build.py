@@ -2,6 +2,9 @@
 
 Usage: build.py [OUT_DIR]    (default: site; files are overwritten, nothing is deleted)
 
+The environment variable SITE_URL sets the public base URL used in the linked data, llms.txt and the
+sitemap (default: the fork preview). Data files: see data.py.
+
 Inputs: dslzoo.bib, candidates.bib, docs/STABLE-REFERENCES.md, generator/vocabulary.toml,
 generator/redirects.toml, generator/templates, generator/static. The build fails if the number of parsed
 entries differs from the number of entries in the file, so no publication is
@@ -9,6 +12,7 @@ silently dropped. Every other finding about the data is printed as a warning.
 """
 import collections
 import datetime
+import os
 import pathlib
 import re
 import shutil
@@ -23,7 +27,10 @@ from pybtex.database import parse_file
 from pybtex.exceptions import PybtexError
 from pylatexenc.latex2text import LatexNodes2Text
 
+import data
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+DEFAULT_SITE_URL = "https://norro.github.io/dslzoo/"
 HERE = ROOT / "generator"
 
 # Title words that say nothing about a language; everything else of 4+ letters counts.
@@ -242,6 +249,9 @@ def word_cloud(entries, limit=40):
 
 def main(out_dir):
     out = pathlib.Path(out_dir).resolve()
+    base = os.environ.get("SITE_URL") or DEFAULT_SITE_URL
+    if not base.endswith("/"):
+        base += "/"
     kinds = load_vocabulary()
     entries = load_entries(ROOT / "dslzoo.bib", kinds)
     for kind in kinds.values():
@@ -262,8 +272,9 @@ def main(out_dir):
         + [(k.nav, k.page) for k in kinds.values()]
         + [("Index", "all.html"), ("Candidates", "candidates.html"), ("Contribute", "contribute.html"), ("Versions", "versions.html")]
     )
+    built = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     env.globals.update(
-        kinds=kinds, nav=nav, count=len(entries), built=datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
+        kinds=kinds, nav=nav, count=len(entries), built=built,
         first_year=year_range.start, last_year=year_range.stop - 1,
     )
 
@@ -277,7 +288,12 @@ def main(out_dir):
         (out / page).write_text(env.get_template(template).render(page=page, **context), encoding="utf-8")
         written.append(page)
 
-    render("index.html", "home.html", cloud=word_cloud(entries))
+    pages = (
+        ["index.html", "all.html", "candidates.html", "contribute.html", "versions.html"]
+        + [k.page for k in kinds.values()] + [t.page for k in kinds.values() for t in k.terms]
+    )
+    dataset_jsonld, triples = data.write_all(out, base, entries, kinds, built, pages)
+    render("index.html", "home.html", cloud=word_cloud(entries), jsonld=dataset_jsonld)
     render("all.html", "all.html", title="Index", rows=[Row(e, True) for e in entries])
     render("candidates.html", "candidates.html", title="Candidates", rows=[Row(c, True) for c in candidates])
     render("contribute.html", "contribute.html", title="Contribute")
@@ -309,7 +325,12 @@ def main(out_dir):
     for old, new in redirects.items():
         render(old, "redirect.html", title="Moved", target=f"./{new}")
 
-    print(f"{len(entries)} entries, {len(candidates)} candidates, {len(written) - len(redirects)} pages and {len(redirects)} redirects in {out}, {len(warnings)} warnings")
+    if missing := set(pages) - set(written):
+        sys.exit(f"sitemap lists pages that were not generated: {', '.join(sorted(missing))}")
+    print(
+        f"{len(entries)} entries, {len(candidates)} candidates, {len(written) - len(redirects)} pages, "
+        f"{len(redirects)} redirects and {triples} triples in {out}, {len(warnings)} warnings"
+    )
 
 
 if __name__ == "__main__":

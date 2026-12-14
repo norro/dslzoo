@@ -1,8 +1,8 @@
-"""Build the Robotics DSL Zoo site from dslzoo.bib.
+"""Build the Robotics DSL Zoo site from dslzoo.bib (plus candidates.bib, shown on its own page).
 
 Usage: build.py [OUT_DIR]    (default: site; files are overwritten, nothing is deleted)
 
-Inputs: dslzoo.bib, docs/STABLE-REFERENCES.md, generator/vocabulary.toml,
+Inputs: dslzoo.bib, candidates.bib, docs/STABLE-REFERENCES.md, generator/vocabulary.toml,
 generator/redirects.toml, generator/templates, generator/static. The build fails if the number of parsed
 entries differs from the number of entries in the file, so no publication is
 silently dropped. Every other finding about the data is printed as a warning.
@@ -71,6 +71,8 @@ class Entry:
     formalism: str
     tool: str
     terms: dict[str, list[Term]]
+    annote: str = ""
+    candidate: dict[str, str] | None = None  # candidates.bib only: status under the original and draft protocols
 
     def names(self, kind):
         return [t.name for t in self.terms[kind]]
@@ -131,7 +133,7 @@ def load_vocabulary():
     return kinds
 
 
-def load_entries(path, kinds):
+def load_entries(path, kinds, candidates=False):
     text = path.read_text(encoding="utf-8")
     expected = len(re.findall(r"^\s*@(?!(?:comment|string|preamble)\b)\w+\s*[{(]", text, re.I | re.M))
     try:
@@ -183,12 +185,10 @@ def load_entries(path, kinds):
             formalism=clean(f.get("zoo-formalism", "")),
             tool=clean(f.get("zoo-tool", "")),
             terms=terms,
+            annote=clean(f.get("annote", "")) if candidates else "",
+            candidate={k: clean(f.get(f"zoo-candidate-{k}", "")) for k in ("original", "draft", "note")} if candidates else None,
         ))
     entries.sort(key=lambda e: e.key.lower())
-
-    for kind in kinds.values():
-        for term in kind.terms:
-            term.count = sum(term.name in e.names(kind.key) for e in entries)
     return entries
 
 
@@ -244,6 +244,12 @@ def main(out_dir):
     out = pathlib.Path(out_dir).resolve()
     kinds = load_vocabulary()
     entries = load_entries(ROOT / "dslzoo.bib", kinds)
+    for kind in kinds.values():
+        for term in kind.terms:
+            term.count = sum(term.name in e.names(kind.key) for e in entries)
+    candidates = load_entries(ROOT / "candidates.bib", kinds, candidates=True)
+    if clash := {e.key for e in entries} & {c.key for c in candidates}:
+        sys.exit(f"candidates.bib: keys already in dslzoo.bib: {', '.join(sorted(clash))}")
     years = [e.year for e in entries if e.year]
     year_range = range(min(years), max(years) + 1)
 
@@ -254,7 +260,7 @@ def main(out_dir):
     nav = (
         [("Home", "index.html")]
         + [(k.nav, k.page) for k in kinds.values()]
-        + [("Index", "all.html"), ("Contribute", "contribute.html"), ("Versions", "versions.html")]
+        + [("Index", "all.html"), ("Candidates", "candidates.html"), ("Contribute", "contribute.html"), ("Versions", "versions.html")]
     )
     env.globals.update(
         kinds=kinds, nav=nav, count=len(entries), built=datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
@@ -273,6 +279,7 @@ def main(out_dir):
 
     render("index.html", "home.html", cloud=word_cloud(entries))
     render("all.html", "all.html", title="Index", rows=[Row(e, True) for e in entries])
+    render("candidates.html", "candidates.html", title="Candidates", rows=[Row(c, True) for c in candidates])
     render("contribute.html", "contribute.html", title="Contribute")
     versions = markdown.markdown(
         (ROOT / "docs" / "STABLE-REFERENCES.md").read_text(encoding="utf-8"), extensions=["tables", "fenced_code"]
@@ -302,7 +309,7 @@ def main(out_dir):
     for old, new in redirects.items():
         render(old, "redirect.html", title="Moved", target=f"./{new}")
 
-    print(f"{len(entries)} entries, {len(written) - len(redirects)} pages and {len(redirects)} redirects in {out}, {len(warnings)} warnings")
+    print(f"{len(entries)} entries, {len(candidates)} candidates, {len(written) - len(redirects)} pages and {len(redirects)} redirects in {out}, {len(warnings)} warnings")
 
 
 if __name__ == "__main__":

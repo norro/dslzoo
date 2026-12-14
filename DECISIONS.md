@@ -1,5 +1,21 @@
 # Decisions
 
+## 2026-12-14 - Show the spike candidates on the fork preview, on their own page
+
+The eight spike candidates go into a separate `candidates.bib` and appear only
+on a marked "Candidates" page of the fork preview, each with its status under
+the original protocol and the unadopted draft. They stay out of `dslzoo.bib`,
+the category pages, the index and all counts. Bibliographic data comes from
+Crossref and arXiv; classifications are the spike's single-reviewer proposals.
+
+**Why:** the maintainer wants visible content progress before contacting the
+survey co-authors, without pre-empting their decision on the protocol. A
+separate file and page keep the cited bibliography and its counts untouched;
+nothing of this goes to corlab.
+**Alternatives considered:** marked candidates also on the category pages
+(rejected by the maintainer); adding them to `dslzoo.bib` (pre-empts the
+protocol decision).
+
 ## 2026-11-15 - Use AGENTS.md for shared project instructions
 
 With the maintainer's explicit approval, move the project instructions from

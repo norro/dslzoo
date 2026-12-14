@@ -12,6 +12,7 @@ on:
     paths:
       - .github/workflows/pages.yml
       - dslzoo.bib
+      - candidates.bib
       - docs/STABLE-REFERENCES.md
       - generator/**
   workflow_dispatch:

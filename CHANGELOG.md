@@ -12,6 +12,9 @@ Versioning follows [semver](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Fork preview: the eight spike candidates in `candidates.bib` on their own
+  marked "Candidates" page, with status under the original and the draft
+  protocol. Not part of `dslzoo.bib`, the other pages or any count.
 - Criterion-level assessment of the eight spike publications: seven fail both
   original venue-based inclusion routes; RoboSC is the sole eligible main
   publication in the current assessment, pending independent second review.

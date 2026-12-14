@@ -37,15 +37,17 @@
 {# A free-text value; placeholders such as "unknown" are shown muted. #}
 {% macro plain(value) %}{% if value|lower in ('unknown', 'none') %}<span class="muted">{{ value }}</span>{% else %}{{ value }}{% endif %}{% endmacro %}
 
-{# Entry table. columns: "index" shows subdomains and phases, "category" formalism and tool. #}
+{# Entry table. columns: "index" shows subdomains and phases, "category" formalism and tool,
+   "candidate" subdomains, phases and the candidate's review status. #}
 {% macro entry_table(rows, columns, id=none) %}
 <div class="table-wrap">
 <table class="entries" {% if id %}id="{{ id }}"{% endif %}>
   <thead>
     <tr>
       <th data-sort>Key</th><th data-sort>Title</th><th data-sort>Authors</th><th data-sort>Year</th>
-      {% if columns == 'index' %}
+      {% if columns in ('index', 'candidate') %}
       <th>Subdomains</th><th>Phases</th>
+      {% if columns == 'candidate' %}<th>Review status</th>{% endif %}
       {% else %}
       <th data-sort>Formalism</th><th data-sort>Tool</th>
       {% endif %}
@@ -59,15 +61,26 @@
       <td class="title">
         {% if e.link %}<a href="{{ e.link }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}
         {% if e.venue %}<span class="venue">{{ e.venue }}</span>{% endif %}
+        {% if e.annote %}<span class="annote">{{ e.annote }}</span>{% endif %}
         {% if e.website or e.download %}
         <span class="links">{% if e.website %}<a href="{{ e.website }}">website</a>{% endif %}{% if e.download %}<a href="{{ e.download }}">download</a>{% endif %}</span>
         {% endif %}
       </td>
       <td class="authors">{{ e.authors }}</td>
       <td class="year">{{ e.year if e.year else '' }}</td>
-      {% if columns == 'index' %}
+      {% if columns in ('index', 'candidate') %}
       <td>{{ term_links(e.terms['subdomain']) }}</td>
       <td>{{ term_links(e.terms['phase']) }}</td>
+      {% if columns == 'candidate' %}
+      <td class="status">
+        <span class="badge">Candidate</span>
+        <dl>
+          <dt>Original protocol</dt><dd>{{ e.candidate.original }}</dd>
+          <dt>Draft protocol</dt><dd>{{ e.candidate.draft }}</dd>
+        </dl>
+        {% if e.candidate.note %}<span class="note">{{ e.candidate.note }}</span>{% endif %}
+      </td>
+      {% endif %}
       {% else %}
       <td>{{ plain(e.formalism) }}</td>
       <td>{{ plain(e.tool) }}</td>

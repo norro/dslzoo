@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "macros.html" import entry_table %}
+{% block main %}
+<h1>Candidates <span class="badge">Proposal</span></h1>
+<aside class="citation-note candidates-note" role="note">
+  These {{ rows|length }} publications are <strong>candidates for discussion, not part of the Robotics DSL Zoo</strong>.
+  They are not in <code>dslzoo.bib</code>, do not appear on the other pages and are not counted anywhere else on this site.
+  Their classification is a single-reviewer proposal and awaits independent second review.
+</aside>
+<p class="lead">A targeted search for DSLs missing from the Zoo found eight languages published between 2016 and 2025.
+Only one of them meets the inclusion routes of the original JOSER 2016 protocol: the other seven appeared in venues outside
+its fixed lists, or only as a preprint. A draft protocol proposes venue-independent criteria, with a separate provisional
+collection for preprints. Each entry shows its status under both.</p>
+<p class="muted">Details:
+<a href="https://github.com/norro/dslzoo/blob/ai/dslzoo-refresh/docs/DSL-UPDATE-SPIKE.md">research spike and criterion-level assessment</a>,
+<a href="https://github.com/norro/dslzoo/blob/ai/dslzoo-refresh/docs/DSL-UPDATE-PROTOCOL-PROPOSAL.md">draft protocol (not adopted)</a>.</p>
+{{ entry_table(rows, 'candidate', id='candidates') }}
+{% endblock %}

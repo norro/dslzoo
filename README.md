@@ -1,5 +1,5 @@
-Robotics DSL Zoo - v0.9.3
-=========================
+Robotics DSL Zoo - v0.10.0
+==========================
 
 This repository hosts the bibliography and site generator of the Robotics DSL
 Zoo. The [live zoo](https://corlab.github.io/dslzoo/) currently serves the frozen

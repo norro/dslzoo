@@ -11,6 +11,8 @@ Versioning follows [semver](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-14
+
 ### Added
 - Fork preview: the eight spike candidates in `candidates.bib` on their own
   marked "Candidates" page, with status under the original and the draft
